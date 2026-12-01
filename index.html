@@ -171,7 +171,7 @@
 						<div class="simply-countdown simply-countdown-wedding"></div>
 						<br>
 						<p>
-							<a href="https://calendar.google.com/calendar/event?action=TEMPLATE&tmeid=NWRla2Z2anI2Y2tpb3E2a2Q5dnY0NzEyajIgYWJkdWxrYWRpcm1vdG9yd2FsYUBt&tmsrc=abdulkadirmotorwala%40gmail.com" target="_blank" class="btn btn-primary btn-sm">Save the date</a><br>
+							<button id="save-the-date-btn" type="button"  class="btn btn-primary btn-sm">Save the date</button><br>
 							
 							<i style="font-size: 15px">Click to save date to calender</i>
 						</p>
@@ -384,6 +384,19 @@ Thank you sincerely for your love, presence, and blessings.
 <script src="lib/lightgallery.js/dist/plugins/autoplay/lg-autoplay.min.js"></script>
 <script src="lib/lightgallery.js/dist/plugins/fullscreen/lg-fullscreen.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.0.3/showdown.min.js"></script>
+
+<script>
+  const appleUrl = "https://www.addevent.com/event/vd1d1n9sz9jr+apple";
+  const googleUrl = "https://www.addevent.com/event/vd1d1n9sz9jr+google";
+
+  document.getElementById("save-the-date-btn").addEventListener("click", function () {
+    const isApplePhone = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const targetUrl = isApplePhone ? appleUrl : googleUrl;
+
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
+  });
+</script>
+
 
 <script>
 	day = 14; month = 12; year = 2026;

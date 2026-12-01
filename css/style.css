@@ -1,0 +1,392 @@
+/* =======================================================
+   Wedding Invitation Custom Stylesheet
+   ======================================================= */
+
+:root {
+    --primary-gold: #bf9b73;
+    --primary-gold-dark: #a6825b;
+    --bg-cream: #fcfaf7;
+    --text-dark: #2c2c2c;
+    --text-muted: #666666;
+    --white: #ffffff;
+}
+
+/* Base & Typography */
+html, body {
+    font-family: 'Didact Gothic', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-dark);
+    background-color: var(--bg-cream);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2 {
+    font-family: 'Sacramento', cursive;
+    color: var(--primary-gold);
+    font-weight: 400;
+    margin: 0 0 15px 0;
+}
+
+h3, h4 {
+    font-family: 'Merriweather', Georgia, serif;
+    color: var(--text-dark);
+}
+
+a {
+    color: var(--primary-gold);
+    transition: all 0.3s ease;
+}
+
+a:hover, a:focus {
+    color: var(--primary-gold-dark);
+    text-decoration: none;
+}
+
+/* Loader */
+.fh5co-loader {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background: var(--white) url('../images/loader.gif') center no-repeat;
+    display: none; /* Hidden by default if loader.gif is missing */
+}
+
+/* =======================================================
+   Full-Screen Cover Overlay (#overlay)
+   ======================================================= */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(255, 252, 248, 0.94), rgba(250, 243, 235, 0.96));
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 20px 10px;
+    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease, visibility 0.8s;
+}
+
+#overlay.hide-overlay {
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#overlay .content {
+    width: 100%;
+    max-width: 900px;
+}
+
+#overlay h1 {
+    font-family: 'Sacramento', cursive;
+    color: var(--primary-gold);
+}
+
+.couple-main {
+    border-radius: 50%;
+    border: 4px solid var(--primary-gold);
+    padding: 5px;
+    background: var(--white);
+    box-shadow: 0 8px 25px rgba(191, 155, 115, 0.25);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-gold) !important;
+    border-color: var(--primary-gold) !important;
+    color: var(--white) !important;
+    border-radius: 30px;
+    padding: 10px 28px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 13px;
+    box-shadow: 0 4px 15px rgba(191, 155, 115, 0.35);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-gold-dark) !important;
+    border-color: var(--primary-gold-dark) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(191, 155, 115, 0.45);
+}
+
+.btn-info {
+    background-color: transparent !important;
+    border: 1px solid var(--primary-gold) !important;
+    color: var(--primary-gold) !important;
+    border-radius: 50%;
+    padding: 6px 10px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.btn-info:hover {
+    background-color: var(--primary-gold) !important;
+    color: var(--white) !important;
+}
+
+/* =======================================================
+   Header & Hero Section (#fh5co-header)
+   ======================================================= */
+#fh5co-header {
+    position: relative;
+    padding: 80px 0 60px 0;
+    background: linear-gradient(180deg, #fffdf9 0%, #f7efe5 100%);
+    overflow: hidden;
+}
+
+#fh5co-header .fh5co-heading h2 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    color: var(--primary-gold);
+}
+
+.flower-1 {
+    max-width: 180px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.85;
+}
+
+/* =======================================================
+   Countdown Timer (.simply-countdown)
+   ======================================================= */
+.simply-countdown {
+    margin: 25px auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.simply-countdown > .simply-section {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    background: var(--white);
+    border: 2px solid var(--primary-gold);
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(191, 155, 115, 0.15);
+    animation: pulse 2s infinite;
+}
+
+.simply-countdown > .simply-section > div {
+    text-align: center;
+    line-height: 1.2;
+}
+
+.simply-countdown .simply-amount {
+    display: block;
+    font-family: 'Merriweather', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary-gold);
+}
+
+.simply-countdown .simply-word {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+/* =======================================================
+   Couple Section (#fh5co-couple)
+   ======================================================= */
+#fh5co-couple {
+    padding: 60px 0;
+    position: relative;
+}
+
+#fh5co-couple > .container > div[style*="border-radius: 15px"] {
+    border: 1px solid rgba(191, 155, 115, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+#fh5co-couple h3 {
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(2.2rem, 5vw, 3.2rem) !important;
+    color: var(--primary-gold) !important;
+}
+
+/* =======================================================
+   Event & Venue Section (#fh5co-event)
+   ======================================================= */
+#fh5co-event {
+    padding: 70px 0;
+    background: linear-gradient(rgba(255, 253, 249, 0.92), rgba(247, 239, 229, 0.95));
+}
+
+#fh5co-event .fh5co-heading h2 {
+    font-size: clamp(2.5rem, 5vw, 3.6rem);
+    margin-bottom: 35px;
+}
+
+.parent-venue {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.event-wrap {
+    background: var(--white);
+    border: 2px solid var(--primary-gold);
+    border-radius: 16px;
+    padding: 35px 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 12px 30px rgba(191, 155, 115, 0.15);
+    position: relative;
+}
+
+.event-wrap h3 {
+    font-size: 26px;
+    color: var(--primary-gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(191, 155, 115, 0.3);
+}
+
+.event-wrap .event-col {
+    width: 48%;
+    display: inline-block;
+    vertical-align: top;
+    margin-bottom: 20px;
+}
+
+.event-wrap .event-col i {
+    display: block;
+    font-size: 24px;
+    color: var(--primary-gold);
+    margin-bottom: 8px;
+}
+
+.event-wrap .event-col span.tanggal {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.event-wrap p {
+    font-size: 17px;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* =======================================================
+   Guestbook & Well Wishes (#fh5co-testimonial)
+   ======================================================= */
+#fh5co-testimonial {
+    padding: 70px 0;
+}
+
+#fh5co-testimonial .fh5co-heading h2 {
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+}
+
+#guestbook-form {
+    border: 1px solid rgba(191, 155, 115, 0.3);
+}
+
+#guestbook-form .form-control {
+    border: 1px solid #e0d5c8;
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 10px 14px;
+    height: auto;
+    font-size: 15px;
+}
+
+#guestbook-form .form-control:focus {
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 0 3px rgba(191, 155, 115, 0.15);
+}
+
+#display-ucapan .list-group-item {
+    border: 1px solid rgba(191, 155, 115, 0.25);
+    background-color: var(--white);
+    padding: 15px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+#display-ucapan .label-success {
+    background-color: #6b9e78;
+    font-weight: 400;
+    padding: 4px 8px;
+    border-radius: 12px;
+    margin-left: 6px;
+}
+
+#display-ucapan .label-danger {
+    background-color: #c97a7a;
+    font-weight: 400;
+    padding: 4px 8px;
+    border-radius: 12px;
+    margin-left: 6px;
+}
+
+/* =======================================================
+   Footer (#fh5co-footer)
+   ======================================================= */
+#fh5co-footer {
+    position: relative;
+    padding: 70px 0 60px 0;
+    border-top: 1px solid rgba(191, 155, 115, 0.25);
+    overflow: hidden;
+}
+
+#fh5co-footer p {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 15px auto;
+}
+
+#fh5co-footer h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--primary-gold);
+    margin: 5px 0;
+}
+
+/* =======================================================
+   Responsive Adjustments
+   ======================================================= */
+@media screen and (max-width: 768px) {
+    .flower-1 {
+        max-width: 110px;
+    }
+
+    #fh5co-header {
+        padding: 50px 0 40px 0;
+    }
+
+    .simply-countdown > .simply-section {
+        width: 68px;
+        height: 68px;
+    }
+
+    .simply-countdown .simply-amount {
+        font-size: 18px;
+    }
+
+    .event-wrap {
+        padding: 25px 15px;
+    }
+}

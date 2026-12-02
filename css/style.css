@@ -327,7 +327,7 @@ a:hover, a:focus {
 }
 
 #display-ucapan .label-success {
-    background-color: #6b9e78;
+    background-color: #10bf3e;
     font-weight: 400;
     padding: 4px 8px;
     border-radius: 12px;
@@ -335,7 +335,15 @@ a:hover, a:focus {
 }
 
 #display-ucapan .label-danger {
-    background-color: #c97a7a;
+    background-color: #e22626;
+    font-weight: 400;
+    padding: 4px 8px;
+    border-radius: 12px;
+    margin-left: 6px;
+}
+
+#display-ucapan .label-all {
+    background-color: #9015e8;
     font-weight: 400;
     padding: 4px 8px;
     border-radius: 12px;
